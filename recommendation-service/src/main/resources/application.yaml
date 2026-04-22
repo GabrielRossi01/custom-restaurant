@@ -1,3 +1,28 @@
+server:
+  port: 8083
+ 
 spring:
   application:
     name: recommendation-service
+
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY}
+      base-url: https://api.groq.com/openai
+      chat:
+        options:
+          model: llama-3.3-70b-versatile
+          temperature: 0.7
+          max-tokens: 600
+ 
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+ 
+logging:
+  level:
+    br.com.fiap: DEBUG
+    org.springframework.cloud.loadbalancer: INFO
