@@ -21,11 +21,11 @@ public class RestaurantClient {
     private final RestTemplate restTemplate;
  
     @Retryable(
-        includes   = {Exception.class},
+        includes = {Exception.class},
         maxRetries = 3,
-        delay      = 1000,
+        delay = 1000,
         multiplier = 2.0,
-        maxDelay   = 10000
+        maxDelay = 10000
     )
     public List<RestaurantDTO> findAll() {
         log.info("Buscando todos os restaurantes via LoadBalancer → restaurant-service");
@@ -36,11 +36,11 @@ public class RestaurantClient {
     }
  
     @Retryable(
-        includes   = {Exception.class},
+        includes = {Exception.class},
         maxRetries = 3,
-        delay      = 1000,
+        delay = 1000,
         multiplier = 2.0,
-        maxDelay   = 10000
+        maxDelay = 10000
     )
     public List<RestaurantDTO> findByFilters(String category, String location) {
         UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(BASE_URL);

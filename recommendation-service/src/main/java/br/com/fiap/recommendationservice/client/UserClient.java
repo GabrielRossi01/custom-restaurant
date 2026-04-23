@@ -17,11 +17,11 @@ public class UserClient {
     private final RestTemplate restTemplate;
  
     @Retryable(
-        includes   = {Exception.class},
+        includes = {Exception.class},
         maxRetries = 3,
-        delay      = 1000,
+        delay = 1000,
         multiplier = 2.0,
-        maxDelay   = 10000
+        maxDelay = 10000
     )
     public UserDTO findById(Long id) {
         log.info("Buscando usuário id: {} via LoadBalancer → user-service", id);

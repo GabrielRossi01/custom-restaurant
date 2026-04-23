@@ -5,6 +5,12 @@ spring:
   application:
     name: recommendation-service
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
   ai:
     openai:
       api-key: ${GROQ_API_KEY}
